@@ -367,7 +367,7 @@ export class AdminComponent implements OnInit {
     }
 
 
-    if (Number(sessionStorage.getItem('divisionId')) === 1 && sessionStorage.getItem('deptName') === 'DP' && (sessionStorage.getItem('roleId')) !== 'AUDITOR') {
+    if (Number(sessionStorage.getItem('divisionId')) === 1 && (sessionStorage.getItem('deptName') === 'DP') && (sessionStorage.getItem('roleId')) !== 'AUDITOR') {
       this.isVisibleSearchPaint = true;
       this.isVisibleMaster = false;
       this.isVisible11 = false;

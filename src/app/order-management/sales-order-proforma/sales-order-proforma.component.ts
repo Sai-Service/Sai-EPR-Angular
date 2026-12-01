@@ -800,8 +800,10 @@ export class SalesOrderProformaComponent implements OnInit {
       }
       this.invItemList1 = this.itemMap.get(orderType);
 
-      var variant = this.CounterSaleOrderBookingForm.get('variant').value;
-      this.orderManagementService.getItemByCatTypeNew(orderType, sessionStorage.getItem('divisionId'), variant)
+      var variant = this.CounterSaleOrderBookingForm.get('variant')?.value;
+       var model = this.CounterSaleOrderBookingForm.get('model')?.value;
+     
+         this.orderManagementService.getItemByCatTypeNewCC(model,variant,orderType, sessionStorage.getItem('divisionId'))
         .subscribe(
           data => {
             this.invItemList1 = data;
@@ -811,6 +813,7 @@ export class SalesOrderProformaComponent implements OnInit {
             // (controlinv.controls[lnNo]).patchValue({ 'segment': '--Select--' });
           }
         );
+     
       // if (orderType.includes('VEHICLE')) {
       //   this.displaytaxCategoryName[lnNo] = true;
       // }

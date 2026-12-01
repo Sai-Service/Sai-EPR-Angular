@@ -86,7 +86,10 @@ export class OrderManagementService {
   getItemByCatTypeNew(itemCatType: any, divId: any, variant: any): Observable<any> {
     return this.http.get(this.ServerUrl + `//itemMst/ByCatType1?itemCatType=${itemCatType}&divId=${divId}&variant=${variant}`)
   }
-
+// cc wise api change on 28-Nov-2026 as Jyoti Mam Want the change
+   getItemByCatTypeNewCC(model:any,variant: any,itemCatType: any, divId: any, ): Observable<any> {
+    return this.http.get(this.ServerUrl + `/itemMst/ByCatTypeByCC?model=${model}&variant=${variant}&itemCatType=${itemCatType}&divId=${divId}`)
+  }
   searchByItemSegmentDiv(divId: any, itemSeg: any): Observable<any> {
     return this.http.get(this.ServerUrl + `/itemMst/details/${divId}/${itemSeg}`)
 
