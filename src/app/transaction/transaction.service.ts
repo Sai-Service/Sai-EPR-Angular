@@ -249,6 +249,7 @@ export class TransactionService {
     const url = this.ServerUrl + '/mtrlIssue';
     return this.http.post(url, MoveOrderRecord, options);
   }
+  
   transType(): Observable<any> {
     return this.http.get(this.ServerUrl + '/mtlTrxTypes/IPO');
   }
