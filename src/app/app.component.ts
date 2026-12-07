@@ -17,33 +17,33 @@ export class AppComponent implements OnInit, OnDestroy {
   private devToolsCheckInterval: any;
 
   ngOnInit() {
-    this.devToolsCheckInterval = setInterval(() => this.checkDevTools(), 500);
+    // this.devToolsCheckInterval = setInterval(() => this.checkDevTools(), 500);
   }
 
   ngOnDestroy() {
-    if (this.devToolsCheckInterval) {
-      clearInterval(this.devToolsCheckInterval);
-    }
+    // if (this.devToolsCheckInterval) {
+    //   clearInterval(this.devToolsCheckInterval);
+    // }
   }
 
-  private checkDevTools() {
-    const threshold = 160;
-    const widthDiff = window.outerWidth - window.innerWidth;
-    const heightDiff = window.outerHeight - window.innerHeight;
-    const sizeDetected = widthDiff > threshold || heightDiff > threshold;
+  // private checkDevTools() {
+  //   const threshold = 160;
+  //   const widthDiff = window.outerWidth - window.innerWidth;
+  //   const heightDiff = window.outerHeight - window.innerHeight;
+  //   const sizeDetected = widthDiff > threshold || heightDiff > threshold;
 
-    const start = performance.now();
-    // tslint:disable-next-line:no-debugger
-    debugger;
-    const timingDetected = (performance.now() - start) > 100;
+  //   const start = performance.now();
+  //   // tslint:disable-next-line:no-debugger
+  //   debugger;
+  //   const timingDetected = (performance.now() - start) > 100;
 
-    this.devToolsOpen = sizeDetected || timingDetected;
-  }
+  //   this.devToolsOpen = sizeDetected || timingDetected;
+  // }
 
-  @HostListener('document:contextmenu', ['$event'])
-  onRightClick(event: MouseEvent) {
-    event.preventDefault();
-  }
+  // @HostListener('document:contextmenu', ['$event'])
+  // onRightClick(event: MouseEvent) {
+  //   event.preventDefault();
+  // }
 
   @HostListener('document:keydown', ['$event'])
   onKeyDown(event: KeyboardEvent) {

@@ -190,7 +190,7 @@ createPO(sobNumber: string,ERP_LOCATION:string,NEWCUSTACCOUNT:string) {
         this.activeTab = 'po';
       }
        if (response.code === 400) {
-        alert(`Please Create Advance Receipt first against SOB: `+ sobNumber+ERP_LOCATION +`  & Cutstomer No :` + NEWCUSTACCOUNT);
+        alert(`Please Create Advance Receipt first against SOB: `+ sobNumber+ERP_LOCATION+`  & Cutstomer No :` + NEWCUSTACCOUNT);
         // this.resetPage();
         // this.activeTab = 'po';
       }
