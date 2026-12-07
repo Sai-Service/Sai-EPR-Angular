@@ -4,11 +4,11 @@ import { ActivatedRoute, ParamMap } from '@angular/router';
 import { Router } from '@angular/router';
 import { Validators, FormArray } from '@angular/forms';
 // import { MasterService } from 'src/app/master/master.service';
-import  {MasterService} from '../../master/master.service'
+import { MasterService } from '../../master/master.service'
 // import { TransactionService } from 'src/app/transaction/transaction.service';
-import{TransactionService} from'../../transaction/transaction.service'
+import { TransactionService } from '../../transaction/transaction.service'
 // import { OrderManagementService } from 'src/app/order-management/order-management.service';
-import {OrderManagementService} from '../../order-management/order-management.service'
+import { OrderManagementService } from '../../order-management/order-management.service'
 import { Location, DatePipe } from "@angular/common";
 import { saveAs } from 'file-saver';
 import { SalesOrderobj } from './sales-orderobj';
@@ -170,7 +170,7 @@ export class IFinanaceExchangeForm {
   insCharges!: string;
   advEMI!: number;
   finCommPercnt!: number;
-  finPerCaseIncentive!: number ;
+  finPerCaseIncentive!: number;
   custPoNumber!: number;
   custPoDate!: Date;
 }
@@ -201,7 +201,7 @@ export class SalesOrderFormComponent implements OnInit {
   divisionId!: number;
   weddingDate!: Date;
   paymentTermId!: number;
-  deptName!: string|null;
+  deptName!: string | null;
   exchangeYN!: string;
   loyaltyBonus!: string;
   taxiYN!: string;
@@ -215,21 +215,21 @@ export class SalesOrderFormComponent implements OnInit {
   tcs!: string;
   selectedLine = 0;
   invLineItemId!: number;
-  lstInvLineDeatails1: any=[];
+  lstInvLineDeatails1: any = [];
   indexVal!: number;
   allDatastore: any;
   activeLineNo: number = 1;
   pfOrderNo!: string;
-  divisionName!: string |null;
+  divisionName!: string | null;
   dept!: number;
   poLineTax!: number;
   category!: string;
   itemId!: number;
-  ouName!: string|null;
+  ouName!: string | null;
   locId!: number;
-  locCode!: string|null;
+  locCode!: string | null;
   locationId!: number;
-  ticketNo!: string|null;
+  ticketNo!: string | null;
   orderNumber!: number;
   accountNo!: number;
   custName!: string;
@@ -303,10 +303,10 @@ export class SalesOrderFormComponent implements OnInit {
   public payTermDescList: any;
   public salesRepNameList: any;
   public taxCategoryList: any = [];
-  public viewAllInvoiceData: any=[];
+  public viewAllInvoiceData: any = [];
   public ticketNoSearch: any;
-  priceListNameList: Array<string>=[];
-  public mainModelList: Array<string>=[];
+  priceListNameList: Array<string> = [];
+  public mainModelList: Array<string> = [];
   // public VariantSearch: Array<string>[];
   VariantSearch: any = [];
   public allTaxCategoryList: any = [];
@@ -316,15 +316,15 @@ export class SalesOrderFormComponent implements OnInit {
   public financerNameList: any = [];
   public lineLevelOrderStatusList: any = [];
   lineLevelOrderStatusVehicleList: any = [];
-  invItemList1: any=[];
+  invItemList1: any = [];
   rtoTypeNameList: any = [];
   public taxCalforItem: any;
-  categoryList: any=[];
-  accountNoSearch: any=[];
-  orderList: any=[];
-  public addonDescList: any=[];
-  lstgetOrderLineDetails: any=[];
-  lstgetOrderTaxDetails: any=[];
+  categoryList: any = [];
+  accountNoSearch: any = [];
+  orderList: any = [];
+  public addonDescList: any = [];
+  lstgetOrderLineDetails: any = [];
+  lstgetOrderTaxDetails: any = [];
   displayorderDetails = true;
   displayaccountNo = true;
   displayAllButtons = true;
@@ -342,9 +342,9 @@ export class SalesOrderFormComponent implements OnInit {
   custSiteList: any = [];
   paymentType!: string;
   display = 'none';
-  accountNoSearchdata: any=[];
+  accountNoSearchdata: any = [];
   displayCustomerSite = true;
-  customerNameSearch: any=[];
+  customerNameSearch: any = [];
   name!: string;
   customerSiteId!: number;
   custPoNumber!: string;
@@ -810,9 +810,9 @@ export class SalesOrderFormComponent implements OnInit {
         .subscribe(
           data => {
             this.DepartmentListNew = data;
-            let createOrderList = this.DepartmentListNew.filter((dept:any) => (dept.divisionId == 2));
+            let createOrderList = this.DepartmentListNew.filter((dept: any) => (dept.divisionId == 2));
             console.log(createOrderList);
-            let createOrderListSales = this.DepartmentListNew.filter((dept:any) => (dept.code == 'Sales'));
+            let createOrderListSales = this.DepartmentListNew.filter((dept: any) => (dept.code == 'Sales'));
             console.log(createOrderListSales);
             this.DepartmentList = createOrderListSales;
           }
@@ -827,7 +827,7 @@ export class SalesOrderFormComponent implements OnInit {
 
 
   // this.lstgetOrderLineDetails[i].segment,,this.allDatastore.taxCategoryName,this.allDatastore.priceListId,i
-  onGstPersantage(custtaxCategoryName:any, taxPercentage:any, itemtaxCategotyName:any, k:any) {
+  onGstPersantage(custtaxCategoryName: any, taxPercentage: any, itemtaxCategotyName: any, k: any) {
     // alert(itemtaxCategotyName)
     //  alert(custtaxCategoryName+'----'+taxPercentage+'----'+itemtaxCategotyName+'---'+k)
     let controlinv = this.SalesOrderBookingForm.get('oeOrderLinesAllList') as FormArray;
@@ -837,7 +837,7 @@ export class SalesOrderFormComponent implements OnInit {
           console.log(data1);
           this.taxCategoryList[k] = data1;
           this.allTaxCategoryList = data1;
-          let itemCateNameList = this.taxCategoryList[k].find((d:any) => d.taxCategoryName === itemtaxCategotyName);
+          let itemCateNameList = this.taxCategoryList[k].find((d: any) => d.taxCategoryName === itemtaxCategotyName);
           console.log(itemCateNameList);
           (controlinv.controls[k]).patchValue({
             taxCategoryId: itemCateNameList.taxCategoryId,
@@ -849,7 +849,7 @@ export class SalesOrderFormComponent implements OnInit {
   }
 
 
-  onOptionsSelectedDescription(segment: string, k:any) {
+  onOptionsSelectedDescription(segment: string, k: any) {
 
     // alert(segment)
     let controlinv = this.SalesOrderBookingForm.get('oeOrderLinesAllList') as FormArray;
@@ -914,7 +914,7 @@ export class SalesOrderFormComponent implements OnInit {
     }
 
     console.log(this.invItemList1);
-    let select = this.invItemList1.find((d:any) => d.segment === segment);
+    let select = this.invItemList1.find((d: any) => d.segment === segment);
     console.log(select);
     console.log(select.description);
 
@@ -953,7 +953,7 @@ export class SalesOrderFormComponent implements OnInit {
                           data1 => {
                             this.taxCategoryList[k] = data1;
                             this.allTaxCategoryList[k] = data1;
-                            let itemCateNameList = this.taxCategoryList[k].find((d:any) => d.taxCategoryName === data.obj[i].taxCategoryName);
+                            let itemCateNameList = this.taxCategoryList[k].find((d: any) => d.taxCategoryName === data.obj[i].taxCategoryName);
                             (controlinv.controls[k]).patchValue({
                               taxCategoryId: itemCateNameList.taxCategoryId,
                               taxCategoryName: itemCateNameList,
@@ -1012,10 +1012,10 @@ export class SalesOrderFormComponent implements OnInit {
               console.log(this.addonDescList);
 
               const sysdate = new Date().toISOString().split('T')[0];
-            
+
               if (data.obj[0].endDate <= sysdate) {
                 alert('End Date must be less than today’s date');
-                 (controlinv.controls[k]).patchValue({ segment: '' });
+                (controlinv.controls[k]).patchValue({ segment: '' });
               }
               // debugger;
               if (segment.includes('OFFER')) {
@@ -1050,7 +1050,7 @@ export class SalesOrderFormComponent implements OnInit {
                           data1 => {
                             this.taxCategoryList[k] = data1;
                             this.allTaxCategoryList[k] = data1;
-                            let itemCateNameList = this.taxCategoryList[k].find((d:any) => d.taxCategoryName === data.obj[i].taxCategoryName);
+                            let itemCateNameList = this.taxCategoryList[k].find((d: any) => d.taxCategoryName === data.obj[i].taxCategoryName);
                             (controlinv.controls[k]).patchValue({
                               taxCategoryId: itemCateNameList.taxCategoryId,
                               taxCategoryName: itemCateNameList,
@@ -1134,37 +1134,44 @@ export class SalesOrderFormComponent implements OnInit {
       (controlinv.controls[lnNo]).patchValue({ 'invType': '--Select--' });
       return;
     }
+    const divisionId = sessionStorage.getItem('divisionId');
+    var model = this.SalesOrderBookingForm.get('model')?.value;
+    const isAddonCC = orderType === 'SS_ADDON_INS' || orderType === 'SS_ADDON_RTO';
 
-    this.orderManagementService.getItemByCatTypeNew(orderType, sessionStorage.getItem('divisionId'), variant)
-      .subscribe(
-        data => {
-          this.invItemList1 = data;
-          console.log(data);
-          //  let select =  this.categoryList.find(d => d.itemType === orderType);
-          //  console.log(select);            
-          // (controlinv.controls[lnNo]).patchValue({ catDesc: data[lnNo].description });
-          if (this.SalesOrderBookingForm.get('variant')?.value === '00GL61' && orderType === 'SS_OTHER') {
-            this.itemMap.set(orderType, data);
-            this.itemMap2.set(lnNo, this.itemMap.get(orderType));
-            (controlinv.controls[lnNo]).patchValue({ 'segment': '--Select--' });
-          }
-          else {
-            if (this.SalesOrderBookingForm.get('variant')?.value != '00GL61' && orderType === 'SS_OTHER') {
-              let otherItemList = this.invItemList1.filter((itemList:any) => ((itemList.segment.includes('OFFER-00GL61') == false && itemList.segment.includes('OFFERGL61BX') == false)));
-              this.invItemList1 = otherItemList;
-              this.itemMap.set(orderType, this.invItemList1);
-              this.itemMap2.set(lnNo, this.itemMap.get(orderType));
-              (controlinv.controls[lnNo]).patchValue({ 'segment': '--Select--' });
-            }
-          }
-          if (orderType != 'SS_OTHER') {
-            this.itemMap.set(orderType, data);
-            this.itemMap2.set(lnNo, this.itemMap.get(orderType));
-            (controlinv.controls[lnNo]).patchValue({ 'segment': '--Select--' });
-          }
+    const item$ = isAddonCC
+      ? this.orderManagementService.getItemByCatTypeNewCC(model, variant, orderType, divisionId)
+      : this.orderManagementService.getItemByCatTypeNew(orderType, divisionId, variant);
 
+    item$.subscribe(
+      data => {
+        // this.orderManagementService.getItemByCatTypeNew(orderType, sessionStorage.getItem('divisionId'), variant)
+        //   .subscribe(
+        //     data => {
+        this.invItemList1 = data;
+        console.log(data);
+
+        if (this.SalesOrderBookingForm.get('variant')?.value === '00GL61' && orderType === 'SS_OTHER') {
+          this.itemMap.set(orderType, data);
+          this.itemMap2.set(lnNo, this.itemMap.get(orderType));
+          (controlinv.controls[lnNo]).patchValue({ 'segment': '--Select--' });
         }
-      );
+        else {
+          if (this.SalesOrderBookingForm.get('variant')?.value != '00GL61' && orderType === 'SS_OTHER') {
+            let otherItemList = this.invItemList1.filter((itemList: any) => ((itemList.segment.includes('OFFER-00GL61') == false && itemList.segment.includes('OFFERGL61BX') == false)));
+            this.invItemList1 = otherItemList;
+            this.itemMap.set(orderType, this.invItemList1);
+            this.itemMap2.set(lnNo, this.itemMap.get(orderType));
+            (controlinv.controls[lnNo]).patchValue({ 'segment': '--Select--' });
+          }
+        }
+        if (orderType != 'SS_OTHER') {
+          this.itemMap.set(orderType, data);
+          this.itemMap2.set(lnNo, this.itemMap.get(orderType));
+          (controlinv.controls[lnNo]).patchValue({ 'segment': '--Select--' });
+        }
+
+      }
+    );
     if (orderType.includes('VEHICLE')) {
       this.displaytaxCategoryName[lnNo] = true;
     }
@@ -1174,7 +1181,7 @@ export class SalesOrderFormComponent implements OnInit {
 
     // debugger;
     if (orderType.includes('VEHICLE') === false) {
-      let lineLevelOrderStatusListVehicle = this.lineLevelOrderStatusList.filter((customer:any) => ((customer.codeDesc.includes('ALLOTED') == false) && (customer.codeDesc.includes('INVOICED') == false)));
+      let lineLevelOrderStatusListVehicle = this.lineLevelOrderStatusList.filter((customer: any) => ((customer.codeDesc.includes('ALLOTED') == false) && (customer.codeDesc.includes('INVOICED') == false)));
       console.log(lineLevelOrderStatusListVehicle);
       this.lineLevelOrderStatusList = lineLevelOrderStatusListVehicle;
     }
@@ -1222,14 +1229,14 @@ export class SalesOrderFormComponent implements OnInit {
     }
   }
 
-  onOptionsSelectedColor(variant:any) {
+  onOptionsSelectedColor(variant: any) {
 
     this.orderManagementService.ColourSearchFn(variant)
       .subscribe(
         data => {
           this.ColourSearch = data;
           console.log(this.ColourSearch);
-          let select = this.ColourSearch.find((d:any) => d.variant === variant);
+          let select = this.ColourSearch.find((d: any) => d.variant === variant);
           this.fuelType = select.fuelType;
         }
       );
@@ -1237,7 +1244,7 @@ export class SalesOrderFormComponent implements OnInit {
     // }
   }
 
-  onOptionsSelectedVariant(mainModel:any) {
+  onOptionsSelectedVariant(mainModel: any) {
     // if (this.currentOpration != 'orderSearch') {
     // alert('mainModel')
     this.VariantSearch = null;
@@ -1270,7 +1277,7 @@ export class SalesOrderFormComponent implements OnInit {
   //       );
   //   }
 
-  onOptionsSelectedlncategoryType(orderType:any) {
+  onOptionsSelectedlncategoryType(orderType: any) {
     // alert(orderType);
     // alert(this.invType);
     this.orderManagementService.getItemByCatType(orderType, 1)
@@ -1289,7 +1296,7 @@ export class SalesOrderFormComponent implements OnInit {
 
 
 
-  onKey(index:any, pricingQty:any) {
+  onKey(index: any, pricingQty: any) {
     // alert(index +'Onkey Alert' +'---'+fldName)
     var arrayControl = this.SalesOrderBookingForm.get('oeOrderLinesAllList')?.value;
     var pricingQty = arrayControl[index].pricingQty;
@@ -1327,7 +1334,7 @@ export class SalesOrderFormComponent implements OnInit {
       // alert(itemId+'---'+ taxCategoryId+'----'+disAmt1+'----'+baseAmt);
       this.service.taxCalforItem(itemId, taxCategoryId, disAmt1, baseAmt)
         .subscribe(
-          (data: any=[]) => {
+          (data: any = []) => {
             this.taxCalforItem = data;
             console.log(this.taxCalforItem);
 
@@ -1382,7 +1389,7 @@ export class SalesOrderFormComponent implements OnInit {
   }
 
 
-  ontaxCateChange(i:any, event:any) {
+  ontaxCateChange(i: any, event: any) {
     alert('in tax Catgeory' + event)
     if (event === this.selTaxCatNm) {
       alert('same tax Catgeory')
@@ -1439,7 +1446,7 @@ export class SalesOrderFormComponent implements OnInit {
 
 
 
-  addRow(i:any) {
+  addRow(i: any) {
     // alert(i);
     var trxLnArr1 = this.SalesOrderBookingForm.get('oeOrderLinesAllList')?.value;
     if (i > -1) {
@@ -1507,7 +1514,7 @@ export class SalesOrderFormComponent implements OnInit {
   //   this.router.navigate(['/admin/master/PoReceiptForm', segment1]);
   // }
 
-  navigateGatePass(orderNumber:any) {
+  navigateGatePass(orderNumber: any) {
     // alert(orderNumber)
     var trxLnArr = this.SalesOrderBookingForm.get('oeOrderLinesAllList') as FormArray;
     var trxLnArr1 = trxLnArr.getRawValue();
@@ -1523,11 +1530,11 @@ export class SalesOrderFormComponent implements OnInit {
     }
   }
 
-updateCDMSDet(){
-  var msRefCustNo = this.SalesOrderBookingForm.get('msRefCustNo')?.value;
-  var msRefNo = this.SalesOrderBookingForm.get('msRefNo')?.value;
-  var msRefType = this.SalesOrderBookingForm.get('msRefType')?.value;
-     this.orderManagementService.updateCDMSDetFn(this.orderNumber, msRefCustNo, msRefNo, msRefType)
+  updateCDMSDet() {
+    var msRefCustNo = this.SalesOrderBookingForm.get('msRefCustNo')?.value;
+    var msRefNo = this.SalesOrderBookingForm.get('msRefNo')?.value;
+    var msRefType = this.SalesOrderBookingForm.get('msRefType')?.value;
+    this.orderManagementService.updateCDMSDetFn(this.orderNumber, msRefCustNo, msRefNo, msRefType)
       .subscribe((res: any) => {
         if (res.code === 200) {
           alert(res.message)
@@ -1537,12 +1544,12 @@ updateCDMSDet(){
         }
       }
       );
-}
+  }
 
 
 
   // order Save Function 
-  transData(val:any) {
+  transData(val: any) {
     // delete val.categoryId;
     return val;
   }
@@ -1588,18 +1595,18 @@ updateCDMSDet(){
     var msRefType = this.SalesOrderBookingForm.get('msRefType')?.value;
     // var msRefCustNo = this.SalesOrderBookingForm.get('msRefCustNo')?.value;
     // if (model === 'CHETAK') {
-      // if (msRefNo === undefined || msRefNo === null || msRefNo === '') {
-      //   alert('Please Enter CDMS Booking No.!');
-      //   return;
-      // }
-      //  if (msRefType === undefined || msRefType === null || msRefType === '') {
-      //   alert('Please Enter CDMS Invoice No.!');
-      //   return;
-      // }
-      //  if (msRefCustNo === undefined || msRefCustNo === null || msRefCustNo === '') {
-      //   alert('Please Enter CDMS Customer.!');
-      //   return;
-      // }
+    // if (msRefNo === undefined || msRefNo === null || msRefNo === '') {
+    //   alert('Please Enter CDMS Booking No.!');
+    //   return;
+    // }
+    //  if (msRefType === undefined || msRefType === null || msRefType === '') {
+    //   alert('Please Enter CDMS Invoice No.!');
+    //   return;
+    // }
+    //  if (msRefCustNo === undefined || msRefCustNo === null || msRefCustNo === '') {
+    //   alert('Please Enter CDMS Customer.!');
+    //   return;
+    // }
     // }
     if (Number(sessionStorage.getItem('ouId')) == 22 || Number(sessionStorage.getItem('divisionId')) == 2) {
       if (rtoLocation == undefined || rtoLocation == '' || rtoLocation == null) {
@@ -1668,7 +1675,7 @@ updateCDMSDet(){
 
 
 
-  OrderFind(orderNumber:any) {
+  OrderFind(orderNumber: any) {
     // alert(orderNumber)
     // debugger;
     this.displaySalesLines = false;
@@ -1693,7 +1700,7 @@ updateCDMSDet(){
         var locId2 = '';
       }
       // alert(locId2)
-     
+
       this.orderManagementService.getsearchByOrderNo1(orderNumber, locId2)
         .subscribe(
           data => {
@@ -1729,28 +1736,28 @@ updateCDMSDet(){
                     (res: any = []) => {
                       this.financerNameList = res;
                       console.log(this.financerNameList);
-                      let selectColo = this.financerNameList.find((d:any) => d.codeDesc === data.obj.financerName);
+                      let selectColo = this.financerNameList.find((d: any) => d.codeDesc === data.obj.financerName);
                       console.log(selectColo.codeDesc);
                       this.SalesOrderBookingForm.patchValue({ financerName: selectColo.codeDesc })
                     }
                   );
               }
 
-               this.SalesOrderBookingForm.patchValue({ ordStatus: data.obj.orderStatus });
-               alert ("Order Status : " +data.obj.orderStatus);
-               if (data.obj.orderStatus === 'ENTERED' ) {
+              this.SalesOrderBookingForm.patchValue({ ordStatus: data.obj.orderStatus });
+              alert("Order Status : " + data.obj.orderStatus);
+              if (data.obj.orderStatus === 'ENTERED') {
                 this.isdisbaleCancelButton = false;
-                this.isVisibleCDMSDetials=true;
+                this.isVisibleCDMSDetials = true;
               }
-           
-             
+
+
 
               if (data.obj.orderStatus === 'CANCELLED' || data.obj.orderStatus === 'CLOSED') {
                 this.isVisible6 = false;
                 // alert("hello")
               }
               if (data.obj.orderStatus === 'INVOICED') {
-              
+
                 if (Number(sessionStorage.getItem('deptId')) != 4) {
                   this.isVisible2 = true;
                 }
@@ -1791,7 +1798,7 @@ updateCDMSDet(){
                   this.op = 'insert';
                   this.displayLineTaxDetails = false;
                   this.orderlineDetailsGroup();
-                  this.isVisibleCDMSDetials=true;
+                  this.isVisibleCDMSDetials = true;
                   var patch = this.SalesOrderBookingForm.get('oeOrderLinesAllList') as FormArray
                   (patch.controls[0]).patchValue(
                     {
@@ -1821,7 +1828,7 @@ updateCDMSDet(){
                     data => {
                       this.ColourSearch = data;
                       console.log(this.ColourSearch);
-                      let selectColo = this.ColourSearch.find((d:any) => d.ColorCode === colorCode);
+                      let selectColo = this.ColourSearch.find((d: any) => d.ColorCode === colorCode);
                       this.SalesOrderBookingForm.patchValue({ color: selectColo.ColorCode })
                     }
                   );
@@ -1884,7 +1891,7 @@ updateCDMSDet(){
                           data => {
                             this.ColourSearch = data;
                             console.log(this.ColourSearch);
-                            let selectColo = this.ColourSearch.find((d:any) => d.ColorCode === colorCode);
+                            let selectColo = this.ColourSearch.find((d: any) => d.ColorCode === colorCode);
                             this.SalesOrderBookingForm.patchValue({ color: selectColo.ColorCode })
                           }
                         );
@@ -1909,14 +1916,14 @@ updateCDMSDet(){
                   if (this.lstgetOrderLineDetails[i].invType.includes('VEHICLE') && this.lstgetOrderLineDetails[i].flowStatusCode === 'ALLOTED') {
                     this.displayLineflowStatusCodeVehicle[i] = true;
                     console.log(this.lineLevelOrderStatusVehicleList);
-                    let lineLevelOrderStatusListVehicle = this.lineLevelOrderStatusVehicleList.filter((customer:any) => ((customer.code.includes('ALLOTED') == true) || (customer.code.includes('READY FOR INVOIC') == true)));
+                    let lineLevelOrderStatusListVehicle = this.lineLevelOrderStatusVehicleList.filter((customer: any) => ((customer.code.includes('ALLOTED') == true) || (customer.code.includes('READY FOR INVOIC') == true)));
                     console.log(lineLevelOrderStatusListVehicle);
                     this.lineLevelOrderStatusVehicleList = lineLevelOrderStatusListVehicle;
                   }
                   if (this.lstgetOrderLineDetails[i].invType.includes('VEHICLE') == false && this.lstgetOrderLineDetails[i].flowStatusCode != 'ALLOTED') {
                     this.displayLineflowStatusCodeVehicle[i] = false;
                     console.log(this.lineLevelOrderStatusList);
-                    let lineLevelOrderStatusListVehicle1 = this.lineLevelOrderStatusList.filter((customer:any) => (customer.code.includes('BOOKED') == true || customer.code.includes('READY FOR INVOICE') == true || customer.code.includes('CANCELLED') == true));
+                    let lineLevelOrderStatusListVehicle1 = this.lineLevelOrderStatusList.filter((customer: any) => (customer.code.includes('BOOKED') == true || customer.code.includes('READY FOR INVOICE') == true || customer.code.includes('CANCELLED') == true));
                     console.log(lineLevelOrderStatusListVehicle1);
                     this.lineLevelOrderStatusList = lineLevelOrderStatusListVehicle1;
                   }
@@ -1970,7 +1977,7 @@ updateCDMSDet(){
                 if (this.lstgetOrderLineDetails[invLn].flowStatusCode != 'DE-ALLOTED' || this.lstgetOrderLineDetails[invLn].flowStatusCode != 'CANCELLED') {
                   control1.push(this.TaxDetailsGroup());
                   var lenNo = x + 1;
-                  let taxes = this.lstgetOrderTaxDetails.filter((customer:any) => (customer.invLineNo === lenNo));
+                  let taxes = this.lstgetOrderTaxDetails.filter((customer: any) => (customer.invLineNo === lenNo));
                   this.taxMap.set(String(x), taxes);
                 }
               }
@@ -2000,7 +2007,7 @@ updateCDMSDet(){
                           data => {
                             this.ColourSearch = data;
                             console.log(this.ColourSearch);
-                            let selectColo = this.ColourSearch.find((d:any) => d.ColorCode === colorCode);
+                            let selectColo = this.ColourSearch.find((d: any) => d.ColorCode === colorCode);
                             this.SalesOrderBookingForm.patchValue({ color: selectColo.ColorCode })
                           }
                         );
@@ -2124,11 +2131,11 @@ updateCDMSDet(){
                       this.SalesOrderBookingForm.patchValue({ financerName: selectColo.codeDesc })
                     }
                   );
-              }          
+              }
               if (data.obj.orderStatus === 'CANCELLED' || data.obj.orderStatus === 'CLOSED') {
                 this.isVisible6 = false;
               }
-              if (data.obj.orderStatus === 'INVOICED') {             
+              if (data.obj.orderStatus === 'INVOICED') {
                 if (Number(sessionStorage.getItem('deptId')) != 4) {
                   this.isVisible2 = true;
                 }
@@ -2162,13 +2169,13 @@ updateCDMSDet(){
                 this.displayLineTaxDetails = true;
                 this.displaysegmentInvType[0] = true;
                 // alert(data.obj.flowStatusCode);
-                if (data.obj.flowStatusCode === 'ENTERED'){
-                   this.isVisibleCDMSDetials=true;
+                if (data.obj.flowStatusCode === 'ENTERED') {
+                  this.isVisibleCDMSDetials = true;
                 }
                 if (data.obj.flowStatusCode === 'BOOKED') {
                   this.op = 'insert';
                   this.displayLineTaxDetails = false;
-                  this.isVisibleCDMSDetials=true;
+                  this.isVisibleCDMSDetials = true;
                   this.orderlineDetailsGroup();
                   var patch = this.SalesOrderBookingForm.get('oeOrderLinesAllList') as FormArray
                   (patch.controls[0]).patchValue(
@@ -2199,7 +2206,7 @@ updateCDMSDet(){
                     data => {
                       this.ColourSearch = data;
                       console.log(this.ColourSearch);
-                      let selectColo = this.ColourSearch.find((d:any) => d.ColorCode === colorCode);
+                      let selectColo = this.ColourSearch.find((d: any) => d.ColorCode === colorCode);
                       this.SalesOrderBookingForm.patchValue({ color: selectColo.ColorCode })
                     }
                   );
@@ -2239,7 +2246,7 @@ updateCDMSDet(){
                     this.isDisabledtaxbtn[i] = true;
                     if (this.lstgetOrderLineDetails[i].flowStatusCode === 'INVOICED') {
                       this.isVisible4 = true;
-                      
+
                     }
                     // alert(this.lstgetOrderLineDetails[i].segment)
 
@@ -2261,7 +2268,7 @@ updateCDMSDet(){
                           data => {
                             this.ColourSearch = data;
                             console.log(this.ColourSearch);
-                            let selectColo = this.ColourSearch.find((d:any) => d.ColorCode === colorCode);
+                            let selectColo = this.ColourSearch.find((d: any) => d.ColorCode === colorCode);
                             this.SalesOrderBookingForm.patchValue({ color: selectColo.ColorCode })
                           }
                         );
@@ -2302,7 +2309,7 @@ updateCDMSDet(){
                   if (this.lstgetOrderLineDetails[i].flowStatusCode === 'INVOICED') {
                     this.isVisible4 = true;
                     this.isVisible3 = false;
-                    
+
                     // this.isVisiblemodelDetailsUpdate = false;
                     this.displayLineflowStatusCode[i] = true;
                     this.displayRemoveRow[i] = false;
@@ -2332,7 +2339,7 @@ updateCDMSDet(){
                     if (this.lstgetOrderLineDetails[i].flowStatusCode === 'INVOICED') {
                       this.isVisiblefinexchangeUpdate = false;
                       this.isVisiblemodelDetailsUpdate = false;
-                      this.isVisibleCDMSDetials=false;
+                      this.isVisibleCDMSDetials = false;
                     }
                   }
                   else {
@@ -2359,7 +2366,7 @@ updateCDMSDet(){
                   if (this.lstgetOrderLineDetails[invLn].flowStatusCode != 'DE-ALLOTED' || this.lstgetOrderLineDetails[invLn].flowStatusCode != 'CANCELLED') {
                     control1.push(this.TaxDetailsGroup());
                     var lenNo = x + 1;
-                    let taxes = this.lstgetOrderTaxDetails.filter((customer:any) => (customer.invLineNo === lenNo));
+                    let taxes = this.lstgetOrderTaxDetails.filter((customer: any) => (customer.invLineNo === lenNo));
                     this.taxMap.set(String(x), taxes);
                     // console.log(invLn+'--------------'+this.lstgetOrderLineDetails[invLn].segment);
 
@@ -2383,7 +2390,7 @@ updateCDMSDet(){
                     if (this.lstgetOrderLineDetails[k].invType.includes('SS_ADDON') === true && this.lstgetOrderLineDetails[k].flowStatusCode === 'CANCELLED') {
                       this.displayVehicleDetails = true;
                       this.isVisiblemodelDetailsUpdate = true;
-                      this.isVisibleCDMSDetials=true;
+                      this.isVisibleCDMSDetials = true;
                       this.SalesOrderBookingForm.get('model')?.enable();
                       var variantNew = data.obj.variant;
                       this.SalesOrderBookingForm.patchValue({ color: data.obj.color })
@@ -2435,12 +2442,12 @@ updateCDMSDet(){
                 this.salesRepName = data.obj.salesRepName;
               }
               for (let k = 0; k < this.lstgetOrderLineDetails.length; k++) {
-                const vehicleLines = this.lstgetOrderLineDetails.filter((x:any) => x.invType === 'SS_VEHICLE'
-              && x.flowStatusCode==='INVOICED');
-              if (vehicleLines.length === 1) {
-                var invTypeList = this.categoryList.filter((x: any) => x.itemType !== 'SS_OTHER' );
-                this.categoryList=invTypeList;
-              }
+                const vehicleLines = this.lstgetOrderLineDetails.filter((x: any) => x.invType === 'SS_VEHICLE'
+                  && x.flowStatusCode === 'INVOICED');
+                if (vehicleLines.length === 1) {
+                  var invTypeList = this.categoryList.filter((x: any) => x.itemType !== 'SS_OTHER');
+                  this.categoryList = invTypeList;
+                }
               }
               if (data.obj.transactionTypeName.includes('CSD')) {
                 this.isVisibleCSDDetails = true;
@@ -2479,13 +2486,13 @@ updateCDMSDet(){
   }
 
 
-  onOptionsLocation(event:any) {
+  onOptionsLocation(event: any) {
     // alert(event);
     this.SalesOrderBookingForm.patchValue({ locId: event })
   }
 
 
-  OrdermsRefNoFind(msRefNo:any) {
+  OrdermsRefNoFind(msRefNo: any) {
     // alert(msRefNo);
     this.displaySalesLines = false;
     this.displayAllButtons = false;
@@ -2618,7 +2625,7 @@ updateCDMSDet(){
                     data => {
                       this.ColourSearch = data;
                       console.log(this.ColourSearch);
-                      let selectColo = this.ColourSearch.find((d:any) => d.ColorCode === colorCode);
+                      let selectColo = this.ColourSearch.find((d: any) => d.ColorCode === colorCode);
                       this.SalesOrderBookingForm.patchValue({ color: selectColo.ColorCode })
                     }
                   );
@@ -2677,7 +2684,7 @@ updateCDMSDet(){
                           data => {
                             this.ColourSearch = data;
                             console.log(this.ColourSearch);
-                            let selectColo = this.ColourSearch.find((d:any) => d.ColorCode === colorCode);
+                            let selectColo = this.ColourSearch.find((d: any) => d.ColorCode === colorCode);
                             this.SalesOrderBookingForm.patchValue({ color: selectColo.ColorCode })
                           }
                         );
@@ -2762,7 +2769,7 @@ updateCDMSDet(){
                 if (this.lstgetOrderLineDetails[invLn].flowStatusCode != 'DE-ALLOTED' || this.lstgetOrderLineDetails[invLn].flowStatusCode != 'CANCELLED') {
                   control1.push(this.TaxDetailsGroup());
                   var lenNo = x + 1;
-                  let taxes = this.lstgetOrderTaxDetails.filter((customer:any) => (customer.invLineNo === lenNo));
+                  let taxes = this.lstgetOrderTaxDetails.filter((customer: any) => (customer.invLineNo === lenNo));
                   this.taxMap.set(String(x), taxes);
                 }
               }
@@ -2790,7 +2797,7 @@ updateCDMSDet(){
                           data => {
                             this.ColourSearch = data;
                             console.log(this.ColourSearch);
-                            let selectColo = this.ColourSearch.find((d:any) => d.ColorCode === colorCode);
+                            let selectColo = this.ColourSearch.find((d: any) => d.ColorCode === colorCode);
                             this.SalesOrderBookingForm.patchValue({ color: selectColo.ColorCode })
                           }
                         );
@@ -2977,7 +2984,7 @@ updateCDMSDet(){
                     data => {
                       this.ColourSearch = data;
                       console.log(this.ColourSearch);
-                      let selectColo = this.ColourSearch.find((d:any) => d.ColorCode === colorCode);
+                      let selectColo = this.ColourSearch.find((d: any) => d.ColorCode === colorCode);
                       this.SalesOrderBookingForm.patchValue({ color: selectColo.ColorCode })
                     }
                   );
@@ -3036,7 +3043,7 @@ updateCDMSDet(){
                           data => {
                             this.ColourSearch = data;
                             console.log(this.ColourSearch);
-                            let selectColo = this.ColourSearch.find((d:any) => d.ColorCode === colorCode);
+                            let selectColo = this.ColourSearch.find((d: any) => d.ColorCode === colorCode);
                             this.SalesOrderBookingForm.patchValue({ color: selectColo.ColorCode })
                           }
                         );
@@ -3060,14 +3067,14 @@ updateCDMSDet(){
                   if (this.lstgetOrderLineDetails[i].invType.includes('VEHICLE') && this.lstgetOrderLineDetails[i].flowStatusCode === 'ALLOTED') {
                     this.displayLineflowStatusCodeVehicle[i] = true;
                     console.log(this.lineLevelOrderStatusVehicleList);
-                    let lineLevelOrderStatusListVehicle = this.lineLevelOrderStatusVehicleList.filter((customer:any) => ((customer.code.includes('ALLOTED') == true) || (customer.code.includes('READY FOR INVOIC') == true)));
+                    let lineLevelOrderStatusListVehicle = this.lineLevelOrderStatusVehicleList.filter((customer: any) => ((customer.code.includes('ALLOTED') == true) || (customer.code.includes('READY FOR INVOIC') == true)));
                     console.log(lineLevelOrderStatusListVehicle);
                     this.lineLevelOrderStatusVehicleList = lineLevelOrderStatusListVehicle;
                   }
                   if (this.lstgetOrderLineDetails[i].invType.includes('VEHICLE') == false && this.lstgetOrderLineDetails[i].flowStatusCode != 'ALLOTED') {
                     this.displayLineflowStatusCodeVehicle[i] = false;
                     console.log(this.lineLevelOrderStatusList);
-                    let lineLevelOrderStatusListVehicle1 = this.lineLevelOrderStatusList.filter((customer:any) => (customer.code.includes('BOOKED') == true || customer.code.includes('READY FOR INVOICE') == true || customer.code.includes('CANCELLED') == true));
+                    let lineLevelOrderStatusListVehicle1 = this.lineLevelOrderStatusList.filter((customer: any) => (customer.code.includes('BOOKED') == true || customer.code.includes('READY FOR INVOICE') == true || customer.code.includes('CANCELLED') == true));
                     console.log(lineLevelOrderStatusListVehicle1);
                     this.lineLevelOrderStatusList = lineLevelOrderStatusListVehicle1;
                   }
@@ -3121,7 +3128,7 @@ updateCDMSDet(){
                 if (this.lstgetOrderLineDetails[invLn].flowStatusCode != 'DE-ALLOTED' || this.lstgetOrderLineDetails[invLn].flowStatusCode != 'CANCELLED') {
                   control1.push(this.TaxDetailsGroup());
                   var lenNo = x + 1;
-                  let taxes = this.lstgetOrderTaxDetails.filter((customer:any) => (customer.invLineNo === lenNo));
+                  let taxes = this.lstgetOrderTaxDetails.filter((customer: any) => (customer.invLineNo === lenNo));
                   this.taxMap.set(String(x), taxes);
                 }
               }
@@ -3270,7 +3277,7 @@ updateCDMSDet(){
     this.myInputField.nativeElement.focus();
   }
 
-  addDiscount(lnNo:any) {
+  addDiscount(lnNo: any) {
     let controlinv1 = this.SalesOrderBookingForm.get('oeOrderLinesAllList')?.value;
     let controlinv = this.SalesOrderBookingForm.get('taxAmounts') as FormArray;
     var invLineNo = controlinv1[lnNo].lineNumber;
@@ -3330,7 +3337,7 @@ updateCDMSDet(){
     let control = this.SalesOrderBookingForm.get('taxAmounts') as FormArray
     control.clear();
     // alert('in patch' + this.taxCalforItem);
-    taxCalforItem.forEach((x:any) => {
+    taxCalforItem.forEach((x: any) => {
       console.log('in patch' + taxCalforItem);
       console.log(x.taxRateName);
       control.push(this.fb.group({
@@ -3425,7 +3432,7 @@ updateCDMSDet(){
     });
   }
 
-  TaxCategoryupdate(index:any) {
+  TaxCategoryupdate(index: any) {
     // alert(this.orderNumber)
     const formValue: AccOrderLinesPost1 = this.transData(this.SalesOrderBookingForm.value);
     formValue.orderNumber = this.orderNumber;
@@ -3465,7 +3472,7 @@ updateCDMSDet(){
 
 
 
-  onOptionTaxCatSelected(event: any, i:any) {
+  onOptionTaxCatSelected(event: any, i: any) {
     // alert(event)
     console.log(event);
     var taxObj = event.target.value;
@@ -3480,7 +3487,7 @@ updateCDMSDet(){
     var baseAmt = arrayControl[i].baseAmt;
     var itemId = arrayControl[i].itemId;
     // debugger;
-    let select = this.taxCategoryList[i].find((d:any) => d.taxCategoryName === itemtaxCategoryName1);
+    let select = this.taxCategoryList[i].find((d: any) => d.taxCategoryName === itemtaxCategoryName1);
     console.log(this.taxCategoryList[i]);
     console.log(select);
 
@@ -3529,7 +3536,7 @@ updateCDMSDet(){
 
       this.service.taxCalforItem(itemId, taxCategoryId, diss, baseAmt)
         .subscribe(
-          (data: any=[]) => {
+          (data: any = []) => {
             this.taxCalforItem = data;
             console.log(this.taxCalforItem);
 
@@ -3621,14 +3628,14 @@ updateCDMSDet(){
           return;
         }
       }
-     
-      const vehicleLines = orderLines.filter((x:any) => x.invType === 'SS_VEHICLE' && x.pricingQty != 0);
-if (vehicleLines.length > 1) {
-  alert('Two Vehicle Line Added. Please Co-Ordinate with IT Team');
-  this.dataDisplay = 'Two Vehicle Line Added. Please Co-Ordinate with IT Team !';
-  this.closeResetButton = true;
-  return;
-}
+
+      const vehicleLines = orderLines.filter((x: any) => x.invType === 'SS_VEHICLE' && x.pricingQty != 0);
+      if (vehicleLines.length > 1) {
+        alert('Two Vehicle Line Added. Please Co-Ordinate with IT Team');
+        this.dataDisplay = 'Two Vehicle Line Added. Please Co-Ordinate with IT Team !';
+        this.closeResetButton = true;
+        return;
+      }
 
       if (orderLines[k].flowStatusCode === 'READY FOR INVOICE') {
         // alert(financeType+'---'+financerName)
@@ -3757,7 +3764,7 @@ if (vehicleLines.length > 1) {
   }
 
 
-  taxDetails(op:any, i:any, taxCategoryId:any) {
+  taxDetails(op: any, i: any, taxCategoryId: any) {
     // alert('hi' + ' ' + op + '-' + i);
     // alert(this.displayCounterSaleLine[i]);
     this.selectedLine = i;
@@ -3819,7 +3826,7 @@ if (vehicleLines.length > 1) {
       var baseAmt = arrayControl[i].unitSellingPrice * arrayControl[i].pricingQty;
       this.service.taxCalforItem(itemId, taxCategoryId, dissAmt1, baseAmt)
         .subscribe(
-          (data: any=[]) => {
+          (data: any = []) => {
             this.taxCalforItem = data;
             var sum = 0;
             for (i = 0; i < this.taxCalforItem.length; i++) {
@@ -3850,7 +3857,7 @@ if (vehicleLines.length > 1) {
       );
   }
 
-  downloadAllInvoice(invType:any, trxNumber:any) {
+  downloadAllInvoice(invType: any, trxNumber: any) {
     // alert(trxNumber)
     if (invType === 'SS_VEHICLE') {
       this.orderManagementService.downloadVehicleINV(this.orderNumber)
@@ -3882,7 +3889,7 @@ if (vehicleLines.length > 1) {
     }
   }
 
-  RemoveRow(index:any) {
+  RemoveRow(index: any) {
     if (index === 0) {
     }
     else {
@@ -3928,22 +3935,22 @@ if (vehicleLines.length > 1) {
     }
     var state = this.SalesOrderBookingForm.get('custAddress')?.value;
     var custTaxCat = this.SalesOrderBookingForm.get('custTaxCat')?.value;
-     var msRefNo = this.SalesOrderBookingForm.get('msRefNo')?.value;
+    var msRefNo = this.SalesOrderBookingForm.get('msRefNo')?.value;
     var msRefType = this.SalesOrderBookingForm.get('msRefType')?.value;
     var msRefCustNo = this.SalesOrderBookingForm.get('msRefCustNo')?.value;
     // alert(custTaxCat+'-----'+state)
- if (msRefNo === undefined || msRefNo === null || msRefNo === '') {
-        alert('Please Enter CDMS Booking No.!');
-        return;
-      }
-       if (msRefType === undefined || msRefType === null || msRefType === '') {
-        alert('Please Enter CDMS Invoice No.!');
-        return;
-      }
-       if (msRefCustNo === undefined || msRefCustNo === null || msRefCustNo === '') {
-        alert('Please Enter CDMS Customer.!');
-        return;
-      }
+    if (msRefNo === undefined || msRefNo === null || msRefNo === '') {
+      alert('Please Enter CDMS Booking No.!');
+      return;
+    }
+    if (msRefType === undefined || msRefType === null || msRefType === '') {
+      alert('Please Enter CDMS Invoice No.!');
+      return;
+    }
+    if (msRefCustNo === undefined || msRefCustNo === null || msRefCustNo === '') {
+      alert('Please Enter CDMS Customer.!');
+      return;
+    }
     this.orderManagementService.createInvoiceAll(this.orderNumber, (sessionStorage.getItem('emplId'))).subscribe((res: any) => {
       if (res.code === 200) {
         alert(res.message);
@@ -3962,7 +3969,7 @@ if (vehicleLines.length > 1) {
     }
     );
   }
-  searchByContact(contactNo:any) {
+  searchByContact(contactNo: any) {
     this.service.searchCustomerByContact(contactNo)
       .subscribe(
         data => {
@@ -3975,7 +3982,7 @@ if (vehicleLines.length > 1) {
             gstNo: this.accountNoSearch[0].customerSiteMasterList[0].gstNo
           });
           // var title1=this.titleList.find(d=>d.code===this.accountNoSearch[0].title);
-          var payTerm = this.payTermDescList.find((d:any) => d.lookupValueId === this.accountNoSearch[0].termId);
+          var payTerm = this.payTermDescList.find((d: any) => d.lookupValueId === this.accountNoSearch[0].termId);
           this.SalesOrderBookingForm.patchValue({ title: this.accountNoSearch[0].title, paymentType: payTerm.lookupValueId });
         }
       );
@@ -3988,7 +3995,7 @@ if (vehicleLines.length > 1) {
   // }
   // }
 
-  lesseeaccountNoSearchNew(custAccountNo:any) {
+  lesseeaccountNoSearchNew(custAccountNo: any) {
     // alert(custAccountNo)
     this.service.searchCustomerByAccount(custAccountNo)
       .subscribe(
@@ -4008,7 +4015,7 @@ if (vehicleLines.length > 1) {
         })
   }
 
-  selecorderType(event:any) {
+  selecorderType(event: any) {
     var transactionTypeName = event.target.value;
     if (transactionTypeName.includes('CSD')) {
       this.isVisibleCSDDetails = true;
@@ -4018,7 +4025,7 @@ if (vehicleLines.length > 1) {
     }
   }
 
-  accountNoSearchNew(custAccountNo:any) {
+  accountNoSearchNew(custAccountNo: any) {
     this.service.searchCustomerByAccount(custAccountNo)
       .subscribe(
         data => {
@@ -4032,7 +4039,7 @@ if (vehicleLines.length > 1) {
             this.SalesOrderBookingForm.patchValue({ accountNo: custAccountNo });
             this.custName = (data.obj.custName).toUpperCase();
             //  this.SalesOrderBookingForm.patchValue({custName:custName})
-            let select = this.payTermDescList.find((d:any) => d.lookupValueId === this.selCustomer.termId);
+            let select = this.payTermDescList.find((d: any) => d.lookupValueId === this.selCustomer.termId);
             // this.payTermDesc = select.lookupValue;
             this.SalesOrderBookingForm.patchValue({ payTermDesc: select.lookupValue })
             this.SalesOrderBookingForm.get('custName')?.disable();
@@ -4077,13 +4084,13 @@ if (vehicleLines.length > 1) {
   }
 
 
-  onOptionsSelectedcustSiteName(siteName:any) {
+  onOptionsSelectedcustSiteName(siteName: any) {
     //  alert(siteName);
     //  alert(sessionStorage.getItem('ouId'));
 
 
     console.log(this.custSiteList);
-    let selSite = this.custSiteList.find((d:any) => d.siteName === siteName);
+    let selSite = this.custSiteList.find((d: any) => d.siteName === siteName);
     console.log(selSite);
     if (selSite.taxCategoryName == 'Sales-IGST' && selSite.state == 'MAHARASHTRA') {
       alert('State name & attached customer tax category is diiferent.. Please co-ordinate with IT Team');
@@ -4130,11 +4137,11 @@ if (vehicleLines.length > 1) {
   }
 
 
-  onOptionsSelectedcustSiteNameNew(siteName:any) {
+  onOptionsSelectedcustSiteNameNew(siteName: any) {
     //  alert(siteName.target.value);
     //  alert(sessionStorage.getItem('ouId'));
     console.log(this.custSiteList);
-    let selSite = this.custSiteList.find((d:any) => d.siteName === siteName.target.value);
+    let selSite = this.custSiteList.find((d: any) => d.siteName === siteName.target.value);
     console.log(selSite);
     // alert(selSite.ouId);
     if (selSite.ouId != (sessionStorage.getItem('ouId'))) {
@@ -4174,7 +4181,7 @@ if (vehicleLines.length > 1) {
 
   }
 
-  custNameSearch(custName:any) {
+  custNameSearch(custName: any) {
     // alert(custName)
     this.orderManagementService.custNameSearchFn1(custName, sessionStorage.getItem('divisionId'))
       .subscribe(
@@ -4195,7 +4202,7 @@ if (vehicleLines.length > 1) {
 
 
 
-  lesseeCustNameSearch(custName:any) {
+  lesseeCustNameSearch(custName: any) {
     // alert(custName)
     this.orderManagementService.custNameSearchFn1(custName, sessionStorage.getItem('divisionId'))
       .subscribe(
@@ -4239,7 +4246,7 @@ if (vehicleLines.length > 1) {
     // alert(event.target.value)
     if (event.target.value === 'None') {
       console.log(this.categoryList);
-      let categoryListnEW = this.categoryList.filter((itemList:any) => ((itemList.itemType.includes('SS_FINCHARG') == false)))
+      let categoryListnEW = this.categoryList.filter((itemList: any) => ((itemList.itemType.includes('SS_FINCHARG') == false)))
       console.log(categoryListnEW);
       this.categoryList = categoryListnEW;
       this.SalesOrderBookingForm.get('financerName')?.reset();
@@ -4281,7 +4288,7 @@ if (vehicleLines.length > 1) {
 
 
 
-  updateTotAmtPerline(lineIndex:any) {
+  updateTotAmtPerline(lineIndex: any) {
     var formArr = this.SalesOrderBookingForm.get('oeOrderLinesAllList') as FormArray;
     var formVal = formArr.getRawValue();
     console.log(formVal);
@@ -4335,7 +4342,7 @@ if (vehicleLines.length > 1) {
   }
 
 
-  updateLineOnCancel(i:any, flowStatusCode:any) {
+  updateLineOnCancel(i: any, flowStatusCode: any) {
 
     var trxArrVal = this.SalesOrderBookingForm.get('oeOrderLinesAllList')?.value;
     var trxArr = this.SalesOrderBookingForm.get('oeOrderLinesAllList') as FormArray;
@@ -4395,7 +4402,7 @@ if (vehicleLines.length > 1) {
     // debugger;
     if (this.allDatastore.variant != variant) {
       for (let i = 0; i < this.ColourSearch.length; i++) {
-        let ColourSearch = this.ColourSearch.find((d:any) => d.ColorCode === color);
+        let ColourSearch = this.ColourSearch.find((d: any) => d.ColorCode === color);
         console.log(ColourSearch);
         if (ColourSearch === undefined) {
           alert('Present Color Not In Master Please confirm.!  ' + color);

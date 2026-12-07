@@ -349,6 +349,7 @@ export class PaintMiscTransactionComponent implements OnInit {
       onHnQty: [''],
       segment: ['', Validators.required],
       lineNumber: [''],
+      lineTot: [''],
     });
   }
 
@@ -1360,6 +1361,12 @@ export class PaintMiscTransactionComponent implements OnInit {
 
     // if (avgRate <=0 ) {alert ("Please Enter Valid Average Rate ...");return;}
 
+    // RKPR  Added on 03.12.2026 for patching the line total in the form.
+    trxLnArr[i].lineTot=(trxLnArr[i].itemUnitCost * trxLnArr[i].physicalQty)
+    var linetotal=Math.round((trxLnArr[i].lineTot+Number.EPSILON)*100)/100;
+    trxLnArr1.controls[i].patchValue({ lineTot: linetotal });
+
+
     this.CalculateLineTotal();
     this.addnewcycleLinesList(i);
     this.setFocus('segment' +(i+1)  )
@@ -1488,9 +1495,12 @@ export class PaintMiscTransactionComponent implements OnInit {
             // let sellc=this.getfrmSubLoc.find(d=>d.locatorId===data.obj.cycleLinesList[i].locatorId)
             // alert(sellc.segmentName+'Segment');
             // control.controls[i].patchValue({LocatorSegment:sellc.segmentName});
-            control.controls[i].patchValue({
-              lineNumber: i + 1,
-            });
+            control.controls[i].patchValue({ lineNumber: i + 1,});
+
+            // RKPR  Added on 03.12.2026 for patching the line total in the form.
+            var lineVal=(data.obj.cycleLinesList[i].itemUnitCost * data.obj.cycleLinesList[i].physicalQty);
+            lineVal=Math.round((lineVal+Number.EPSILON)*100)/100;
+            control.controls[i].patchValue({ lineTot:lineVal,}) ;       
           }
 
           this.paintMiscellaneousForm.patchValue(data.obj);

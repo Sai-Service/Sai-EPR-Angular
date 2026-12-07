@@ -45,17 +45,17 @@ export class AppComponent implements OnInit, OnDestroy {
   //   event.preventDefault();
   // }
 
-  @HostListener('document:keydown', ['$event'])
-  onKeyDown(event: KeyboardEvent) {
-    const key = event.key;
-    const isDevToolsShortcut =
-      key === 'F12' ||
-      (event.ctrlKey && event.shiftKey && (key === 'I' || key === 'i' || key === 'J' || key === 'j' || key === 'C' || key === 'c')) ||
-      (event.ctrlKey && (key === 'U' || key === 'u'));
+  // @HostListener('document:keydown', ['$event'])
+  // onKeyDown(event: KeyboardEvent) {
+  //   const key = event.key;
+  //   const isDevToolsShortcut =
+  //     key === 'F12' ||
+  //     (event.ctrlKey && event.shiftKey && (key === 'I' || key === 'i' || key === 'J' || key === 'j' || key === 'C' || key === 'c')) ||
+  //     (event.ctrlKey && (key === 'U' || key === 'u'));
 
-    if (isDevToolsShortcut) {
-      event.preventDefault();
-      event.stopPropagation();
-    }
-  }
+  //   if (isDevToolsShortcut) {
+  //     event.preventDefault();
+  //     event.stopPropagation();
+  //   }
+  // }
 }

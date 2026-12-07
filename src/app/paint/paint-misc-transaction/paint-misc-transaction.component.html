@@ -247,6 +247,7 @@
                         <th scope="col" rowspan="2">Available Qty</th>
                         <th scope="col">Transaction Qty</th>
                         <th scope="col">Average Rate</th>
+                        <th scope="col">Line Total</th>
                         <th scope="col">Subinventory</th>
                         <th scope="col">Add</th>
                         <th scope="col">Delete</th>
@@ -357,7 +358,10 @@
                                 <td><input  type="number" class="form-control" style="height: 20px;width: 100px;"
                                     formControlName="itemUnitCost" (change)="validateAvgRate(trxLineIndex,prc)"  #prc></td>
                                     </ng-template>
-                          <td><input disabled class="form-control" style="height: 20px; width: 100px;"
+                          
+                           <td><input disabled type="number" class="form-control" style="height: 20px;width: 100%;" formControlName="lineTot"></td>
+  
+                            <td><input disabled class="form-control" style="height: 20px; width: 100px;"
                               formControlName="subInventory" [(ngModel)]="subInventory">
                             <!-- <option>--Select--</option>
                   <option *ngFor="let subinv of subInvCode">{{subinv.subInventoryCode}}</option>
@@ -401,8 +405,9 @@
                             </td>
                           </ng-template> -->
   
+                         
   
-                          <div *ngIf="displayaddButton; then thenBlockopen; else elseBlockfreeze"> </div>
+  <div *ngIf="displayaddButton; then thenBlockopen; else elseBlockfreeze"> </div>
                           <ng-template #thenBlockopen>
                             <td><button type="button" class="btn btn-primary fa fa-plus" id="btnadd{{trxLineIndex}}"
                                 style="width: 2rem;" (click)="addnewcycleLinesList(trxLineIndex)"></button></td>
