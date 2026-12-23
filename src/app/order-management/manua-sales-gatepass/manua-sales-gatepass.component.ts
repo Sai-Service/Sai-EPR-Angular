@@ -34,6 +34,7 @@ export class ManuaSalesGatepassComponent implements OnInit {
   isReceivedEnabled: boolean = false;
   isUpdateEnabled: boolean = false;
   isGenerateEnabled: boolean = false;
+  isGeneratePrintEnabled:boolean=false;
   displayAuthorizedBy: boolean = true;
   displaydriverName: boolean = true;
   DisplayLocName:boolean=true;
@@ -272,10 +273,10 @@ export class ManuaSalesGatepassComponent implements OnInit {
       return;
     }
 
-    if (formData.remarks === undefined || formData.remarks === null || formData.remarks === '') {
-      alert('Please Enter Remarks!');
-      return;
-    }
+    // if (formData.remarks === undefined || formData.remarks === null || formData.remarks === '') {
+    //   alert('Please Enter Remarks!');
+    //   return;
+    // }
 
     const payload = {
       gpType: formData.gpType,
@@ -308,6 +309,7 @@ export class ManuaSalesGatepassComponent implements OnInit {
               gatepassNo: response.obj.gatepassNo,
             });
             this.isGenerateEnabled = false;
+            this.isGeneratePrintEnabled=true;
             this.isUpdateEnabled = false;
           }
           this.SalesGatepassForm.disable();
@@ -351,6 +353,7 @@ export class ManuaSalesGatepassComponent implements OnInit {
             receivedRemark: receivedRemark
           });
           this.isGenerateEnabled = false;
+          this.isGeneratePrintEnabled=true;
           this.isUpdateEnabled = false;
           this.SalesGatepassForm.disable();
 
@@ -389,10 +392,12 @@ export class ManuaSalesGatepassComponent implements OnInit {
     }
     if (dept === '1' || dept === '2') {
       this.isGenerateEnabled = false;
+      this.isGeneratePrintEnabled=false;
       this.isUpdateEnabled = false;
       this.isReceivedRequired = false;
     } else {
       this.isGenerateEnabled = true;
+      this.isGeneratePrintEnabled=false;
       this.isUpdateEnabled = false;
       this.isReceivedRequired = false;
     }
@@ -463,6 +468,7 @@ private lockSearchFields(): void {
             attribute3: item.attribute3,
             attribute4: item.attribute4,
             attribute5: item.attribute5,
+            // attribute5:item.vehNo,
             variant:item.variant
             });
             this.SalesGatepassForm.enable();
